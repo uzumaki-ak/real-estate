@@ -1,0 +1,115 @@
+.g-wrapper {
+  background-color: #ffffff;
+  padding: 4rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.g-container {
+  position: relative;
+}
+
+.g-bg-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  height: 80%;
+  background: radial-gradient(circle, rgba(139, 90, 43, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+  z-index: 0;
+  filter: blur(40px);
+}
+
+.inner-container {
+  position: relative;
+  z-index: 10;
+  gap: 1.5rem;
+  background: #111827;
+  padding: 5rem 3rem;
+  border-radius: 2rem;
+  text-align: center;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.inner-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+}
+
+.g-badge {
+  color: #D2B48C;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.g-title {
+  font-family: 'Instrument Serif', serif;
+  color: #ffffff;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.g-desc {
+  font-family: 'Inter', sans-serif;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  max-width: 32rem;
+}
+
+.g-button {
+  margin-top: 1.5rem;
+  background-color: #ffffff;
+  color: #111827;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 1rem 2.5rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.g-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+  background-color: #F9FAFB;
+}
+
+.g-button a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (max-width: 768px) {
+  .g-wrapper {
+    padding: 2rem 0;
+  }
+  .inner-container {
+    padding: 3rem 1.5rem;
+    border-radius: 1.5rem;
+  }
+  .g-title {
+    font-size: 2rem;
+  }
+  .g-desc {
+    font-size: 0.95rem;
+  }
+  .g-button {
+    padding: 0.85rem 2rem;
+    font-size: 0.9rem;
+  }
+}

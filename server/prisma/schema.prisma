@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id               String      @id @default(uuid())
+  name             String?
+  email            String      @unique
+  image            String?
+  favResidenciesID String[]
+  ownedResidencies Residency[] @relation("Owner")
+  bookings         Booking[]
+}
+
+model Residency {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  price       Int
+  address     String
+  city        String
+  country     String
+  images      String[]
+  facilities  Json
+  userEmail   String
+  owner       User     @relation("Owner", fields: [userEmail], references: [email])
+  bookings    Booking[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique(fields: [address, userEmail])
+}
+
+model Booking {
+  id         String   @id @default(uuid())
+  name       String
+  email      String
+  phone      String?
+  date       String
+  residency  Residency @relation(fields: [propertyId], references: [id])
+  propertyId String
+  user       User?     @relation(fields: [userEmail], references: [email])
+  userEmail  String?
+  createdAt  DateTime  @default(now())
+}
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  message   String
+  createdAt DateTime @default(now())
+}
+
+model Blog {
+  id        String   @id @default(uuid())
+  title     String
+  content   String
+  image     String?
+  author    String
+  createdAt DateTime @default(now())
+}

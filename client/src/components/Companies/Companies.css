@@ -1,0 +1,62 @@
+.c-wrapper {
+  overflow: hidden;
+  padding: 3rem 0;
+  background: white;
+  display: flex;
+  width: 100%;
+}
+
+.c-marquee {
+  display: flex;
+  gap: 4rem;
+  width: max-content;
+  animation: scroll 25s linear infinite;
+}
+
+.c-marquee:hover {
+  animation-play-state: paused;
+}
+
+.c-track {
+  display: flex;
+  gap: 4rem;
+  align-items: center;
+}
+
+.c-track > img {
+  height: 6rem;
+  width: auto;
+  object-fit: contain;
+  opacity: 0.5;
+  filter: grayscale(100%);
+  transition: opacity 0.3s ease, filter 0.3s ease;
+  cursor: pointer;
+}
+
+.c-track > img:hover {
+  opacity: 1;
+  filter: grayscale(0%);
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-50% - 2rem)); } /* -50% of the marquee width minus half the gap */
+}
+
+@media (max-width: 768px) {
+  .c-marquee {
+    gap: 2.5rem;
+    animation: scroll-mobile 15s linear infinite;
+  }
+  .c-track {
+    gap: 2.5rem;
+  }
+  .c-track > img {
+    height: 4rem;
+  }
+}
+
+@keyframes scroll-mobile {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-50% - 1.25rem)); }
+}

@@ -1,0 +1,96 @@
+.r-card {
+  gap: 0.8rem;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  width: 100%;
+  margin: auto;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 0;
+  background: #ffffff;
+  border: 1px solid #f3f4f6;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.r-card>svg {
+  position: absolute;
+  top: 30px;
+  right: 35px;
+  z-index: 1;
+}
+
+.r-card > img {
+  width: 100%;
+  aspect-ratio: 17 / 12;
+  border-radius: 0.75rem;
+  object-fit: cover;
+}
+
+.r-card > :nth-child(3) {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #111827;
+  margin-top: 0.5rem;
+}
+
+.r-card > :nth-child(4) {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.75rem;
+  color: #111827;
+  line-height: 1.1;
+}
+
+.r-card > :nth-child(5) {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  width: 100%;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+.r-card:hover {
+  transform: translateY(-5px);
+  cursor: pointer;
+  background: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+@media (max-width: 640px) {
+  .r-card {
+    padding: 0.5rem;
+    gap: 0.25rem;
+    max-width: 100%;
+    border-radius: 0.75rem;
+  }
+
+  .r-card > img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-radius: 0.5rem;
+  }
+
+  .r-card > :nth-child(3) {
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+  }
+
+  .r-card > :nth-child(4) {
+    font-size: 1.1rem;
+    margin-top: 0;
+  }
+
+  .r-card > :nth-child(5) {
+    font-size: 0.7rem;
+    width: 100%;
+    line-height: 1.3;
+  }
+
+  .r-card>svg {
+    top: 12px;
+    right: 12px;
+    width: 1rem;
+  }
+}

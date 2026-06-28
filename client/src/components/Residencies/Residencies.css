@@ -1,0 +1,75 @@
+.r-container {
+  gap: 2rem;
+  position: relative;
+  overflow: visible; /* Changed to visible for drop shadows on edge elements */
+  padding-bottom: 2rem;
+}
+
+.r-head {
+  margin-bottom: 2.5rem;
+}
+
+.r-badge {
+  color: #D2B48C;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.r-title {
+  font-family: 'Instrument Serif', serif;
+  color: #111827;
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.swiper-horizontal{
+  overflow: visible;
+}
+.r-buttons{
+  position: absolute;
+  gap: 1rem;
+  top: -4rem;
+  right: 0;
+}
+.r-buttons button{
+  font-size: 1.2rem;
+  padding: .2rem .8rem;
+  color: blue;
+  border: none;
+  border-radius: 5px;
+  background-color: white;
+  cursor: pointer;
+}
+.r-buttons>:nth-child(1)
+{
+  background-color: #EEEEFF;
+}
+.r-buttons>:nth-child(2)
+{
+  box-shadow: 0px 0px 5px 1px rgba(0, 0, 0, 0.25);
+}
+
+
+@media (max-width: 640px) {
+  .r-head{
+    align-items: flex-start;
+  }
+  .r-container {
+    padding-bottom: 1rem;
+  }
+  .r-title {
+    font-size: 2rem;
+    text-align: left;
+  }
+  .r-badge {
+    text-align: left;
+  }
+  .r-buttons {
+    top: -3.5rem;
+  }
+}
